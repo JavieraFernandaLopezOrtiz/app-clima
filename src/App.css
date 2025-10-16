@@ -1,0 +1,170 @@
+/* Paleta turquesa con mejor contraste y accesibilidad */
+:root {
+  --bg1: #032226;      /* fondo superior (oscuro, ayuda a contraste) */
+  --bg2: #0a5c63;      /* fondo inferior (degradado) */
+  --card: #07373b;     /* tarjetas/paneles */
+  --accent: #16e5d1;   /* botones/destacados (brillante) */
+  --accent-press: #11c7b6;
+  --text: #f2fffd;     /* texto principal muy claro */
+  --muted: #b1fff3;    /* texto secundario */
+  --border: #0d4a50;   /* bordes discretos */
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* Reset mínimo y tipografía base */
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+}
+
+/* Contenedor principal */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Barra superior (título) */
+.bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.bar h1 {
+  margin: 0;
+  font-size: 32px;
+  color: var(--accent);
+  text-shadow: 0 2px 6px var(--shadow);
+}
+
+/* Buscador (input + botón) */
+.search {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.search input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+.search input:focus {
+  border-color: var(--accent);
+  outline: 3px solid #ffffff44;   /* foco visible */
+  outline-offset: 2px;
+}
+.search button {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #072224;                 /* texto oscuro sobre turquesa brillante */
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.search button:hover { background: var(--accent-press); }
+.search button:focus {
+  outline: 3px solid #ffffff;     /* alto contraste al tabular */
+  outline-offset: 2px;
+}
+
+/* Mensajes de error (alto contraste) */
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #164e63;
+  border: 1px solid #155e75;
+  color: #f0fdfa;
+}
+
+/* Listado de resultados (grid responsivo) */
+.results {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.result {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #094246;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+.result:hover { background: #0c5257; }
+.result-title { font-weight: 600; }
+.result-sub   { font-size: 12px; color: var(--muted); }
+
+/* Panel con clima actual + pronóstico */
+.panel {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.title { font-size: 22px; font-weight: 700; }
+.sub   { color: var(--muted); }
+.small { font-size: 12px; }
+.emoji { font-size: 48px; }
+
+/* Cuadrícula de métricas */
+.grid {
+  margin: 14px 0 8px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+.tile {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0c6f77;   /* más oscuro para mejor contraste */
+  color: #eafffb;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.strong { font-weight: 700; }
+
+/* Pronóstico 5 días (tarjetas) */
+.days {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .days { grid-template-columns: repeat(5, 1fr); }
+}
+.day {
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #094246;
+}
+
+/* Mensaje inicial y pie */
+.hint { margin: 28px 0; text-align: center; color: var(--muted); }
+.foot { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
